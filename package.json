@@ -1,0 +1,24 @@
+{
+  "name": "home-video-theater",
+  "version": "1.0.0",
+  "description": "局域网家庭影院视频播放器网站 - 按文件夹分类与剧集选集播放",
+  "license": "MIT",
+  "keywords": [
+    "home-theater",
+    "lan-video",
+    "media-server",
+    "android-tv",
+    "dplayer",
+    "docker"
+  ],
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dplayer": "^1.27.1"
+  }
+}

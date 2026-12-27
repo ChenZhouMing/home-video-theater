@@ -1,0 +1,10 @@
+node_modules
+android-tv
+sample-videos
+data
+config.json
+config-docker
+scripts
+*.log
+.git
+.env

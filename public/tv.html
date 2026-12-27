@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070A10" />
+  <title>映室 TV · 家庭影院</title>
+  <link rel="stylesheet" href="/tv.css" />
+</head>
+<body class="tv-body">
+  <!-- ==================== SCREEN 1: HOME ==================== -->
+  <div id="tvHomeView" class="tv-screen is-active">
+    <div class="tv-backdrop">
+      <img id="homeBackdropImg" class="tv-backdrop-img" alt="" />
+      <div class="tv-backdrop-scrim"></div>
+    </div>
+
+    <div class="tv-safe-frame tv-home-layout">
+      <header class="tv-topbar">
+        <div class="tv-brand-group">
+          <div class="tv-brand-mark">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2.2" />
+              <path d="M11 9.2L19.6 14L11 18.8V9.2Z" fill="currentColor" />
+            </svg>
+          </div>
+          <span class="tv-brand-title">映室</span>
+          <span class="tv-brand-badge">TV</span>
+          <span class="tv-lib-meta" id="tvLibMeta">正在连接片库...</span>
+        </div>
+
+        <div class="tv-topbar-right">
+          <button type="button" class="tv-chip-btn tv-focusable" id="tvRefreshBtn" data-zone="topbar" data-action="refresh">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <path d="M21 3v6h-6" />
+            </svg>
+            <span>刷新片库</span>
+          </button>
+          <button type="button" class="tv-chip-btn tv-focusable" id="tvDesktopBtn" data-zone="topbar" data-action="desktop">
+            <span>网页版</span>
+          </button>
+          <span class="tv-clock" id="tvClock">--:--</span>
+        </div>
+      </header>
+
+      <main class="tv-home-main" id="tvHomeMain">
+        <!-- Hero Banner -->
+        <section class="tv-hero" id="tvHero" hidden>
+          <div class="tv-hero-content">
+            <div class="tv-hero-badge-row">
+              <span class="tv-hero-badge" id="heroBadge">家庭片库</span>
+              <span class="tv-hero-progress-text" id="heroProgressText"></span>
+            </div>
+            <h1 class="tv-hero-title" id="heroTitle">片库加载中</h1>
+            <p class="tv-hero-meta" id="heroMeta"></p>
+            <div class="tv-hero-actions">
+              <button type="button" class="tv-btn-primary tv-focusable" id="heroPlayBtn" data-zone="hero" data-action="hero-play">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7.5 5.2v13.6L19 12 7.5 5.2Z" />
+                </svg>
+                <span id="heroPlayLabel">立即播放</span>
+              </button>
+              <button type="button" class="tv-btn-secondary tv-focusable" id="heroEpisodesBtn" data-zone="hero" data-action="hero-episodes">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="4" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="13" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="13" width="7" height="7" rx="1.5" />
+                </svg>
+                <span>选集列表</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Continue Watching Row -->
+        <section class="tv-row-section" id="continueRowSection" hidden>
+          <div class="tv-row-head">
+            <h2 class="tv-row-title">继续观看</h2>
+            <span class="tv-row-sub">按确认键直接从上次进度续播</span>
+          </div>
+          <div class="tv-rail" id="continueRail"></div>
+        </section>
+
+        <!-- All Series Grid/Rail -->
+        <section class="tv-row-section" id="seriesRowSection" hidden>
+          <div class="tv-row-head">
+            <h2 class="tv-row-title">全部片单</h2>
+            <span class="tv-row-sub" id="seriesRowCount"></span>
+          </div>
+          <div class="tv-series-grid" id="seriesGrid"></div>
+        </section>
+
+        <!-- Loading / Error / Empty States -->
+        <section class="tv-center-state" id="tvLoadingState">
+          <div class="tv-spinner"></div>
+          <p class="tv-state-title" id="tvLoadingTitle">正在扫描家庭片库...</p>
+          <p class="tv-state-sub" id="tvLoadingSub">请稍候，马上呈现精彩内容</p>
+          <button type="button" class="tv-btn-primary tv-focusable" id="tvRetryBtn" hidden>重新连接</button>
+        </section>
+      </main>
+
+      <footer class="tv-keybar">
+        <span><b>方向键</b> 移动焦点</span>
+        <span><b>确认键</b> 播放 / 选集</span>
+        <span><b>菜单键</b> 切换服务器</span>
+        <span><b>返回键</b> 退出</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 2: SERIES & EPISODES ==================== -->
+  <div id="tvSeriesView" class="tv-screen">
+    <div class="tv-backdrop">
+      <img id="seriesBackdropImg" class="tv-backdrop-img" alt="" />
+      <div class="tv-backdrop-scrim is-strong"></div>
+    </div>
+
+    <div class="tv-safe-frame tv-series-layout">
+      <header class="tv-series-header">
+        <div class="tv-series-header-left">
+          <button type="button" class="tv-chip-btn tv-focusable" id="seriesBackBtn" data-zone="series-head">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>返回片库</span>
+          </button>
+          <div class="tv-series-heading">
+            <h1 class="tv-series-title" id="seriesTitle">剧集名称</h1>
+            <p class="tv-series-meta" id="seriesMeta"></p>
+          </div>
+        </div>
+        <button type="button" class="tv-btn-primary tv-focusable" id="seriesQuickPlayBtn" data-zone="series-head">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7.5 5.2v13.6L19 12 7.5 5.2Z" />
+          </svg>
+          <span id="seriesQuickPlayLabel">继续播放</span>
+        </button>
+      </header>
+
+      <div class="tv-tab-row" id="seriesSeasonBar" hidden></div>
+      <div class="tv-tab-row" id="seriesRangeBar" hidden></div>
+
+      <div class="tv-ep-grid-scroll" id="seriesEpScroll">
+        <div class="tv-ep-grid" id="seriesEpisodeGrid"></div>
+      </div>
+
+      <footer class="tv-keybar">
+        <span><b>方向键</b> 选择分集</span>
+        <span><b>确认键</b> 全屏播放</span>
+        <span><b>返回键</b> 返回片库</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 3: FULLSCREEN TV PLAYER ==================== -->
+  <div id="tvPlayerView" class="tv-screen tv-player-screen">
+    <video id="tvVideo" class="tv-video" playsinline webkit-playsinline preload="auto"></video>
+
+    <!-- Buffering Spinner -->
+    <div class="tv-player-spinner" id="playerSpinner" hidden>
+      <div class="tv-spinner"></div>
+      <span id="playerSpinnerText">正在缓冲...</span>
+    </div>
+
+    <!-- Center Play/Pause or Seek HUD -->
+    <div class="tv-center-hud" id="playerCenterHud" hidden>
+      <div class="tv-center-hud-icon" id="playerHudIcon"></div>
+      <div class="tv-center-hud-text" id="playerHudText"></div>
+      <div class="tv-center-hud-sub" id="playerHudSub"></div>
+    </div>
+
+    <!-- Top OSD -->
+    <div class="tv-osd-top" id="playerTopOsd">
+      <div class="tv-osd-title-group">
+        <h2 class="tv-osd-series" id="osdSeriesTitle"></h2>
+        <span class="tv-osd-ep" id="osdEpisodeTitle"></span>
+      </div>
+      <div class="tv-osd-right-group">
+        <span class="tv-osd-pill" id="osdSpeedBadge" hidden>1.0x</span>
+        <span class="tv-osd-pill" id="osdAspectBadge" hidden>铺满</span>
+        <span class="tv-clock" id="playerClock">--:--</span>
+      </div>
+    </div>
+
+    <!-- Bottom OSD -->
+    <div class="tv-osd-bottom" id="playerBottomOsd">
+      <div class="tv-timeline-row">
+        <span class="tv-time-label" id="osdCurrentTime">00:00</span>
+        <div class="tv-timeline-track" id="playerTimelineTrack">
+          <div class="tv-timeline-buffered" id="playerBufferedBar"></div>
+          <div class="tv-timeline-progress" id="playerProgressBar"></div>
+          <div class="tv-timeline-thumb" id="playerThumb"></div>
+        </div>
+        <span class="tv-time-label" id="osdDuration">00:00</span>
+      </div>
+
+      <div class="tv-player-actions" id="playerActionBar">
+        <button type="button" class="tv-player-btn tv-focusable" id="actPlayPause" data-action="toggle-play">暂停</button>
+        <button type="button" class="tv-player-btn tv-focusable" id="actPrevEp" data-action="prev-ep">上一集</button>
+        <button type="button" class="tv-player-btn tv-focusable" id="actNextEp" data-action="next-ep">下一集</button>
+        <button type="button" class="tv-player-btn tv-focusable" id="actEpisodes" data-action="open-drawer">选集</button>
+        <button type="button" class="tv-player-btn tv-focusable" id="actSpeed" data-action="cycle-speed">1.0x 倍速</button>
+        <button type="button" class="tv-player-btn tv-focusable" id="actAspect" data-action="cycle-aspect">适应屏幕</button>
+        <button type="button" class="tv-player-btn tv-focusable" id="actSubtitle" data-action="cycle-subtitle" hidden>字幕：开</button>
+        <button type="button" class="tv-player-btn tv-focusable" id="actExit" data-action="exit-player">返回选集</button>
+      </div>
+
+      <div class="tv-osd-hint">
+        <span><b>确认</b> 暂停/播放</span>
+        <span><b>左右</b> 快退/快进 5 秒</span>
+        <span><b>上</b> 选集</span>
+        <span><b>下</b> 菜单栏</span>
+        <span><b>返回</b> 退出播放</span>
+      </div>
+    </div>
+
+    <!-- In-Player Episode Drawer -->
+    <div class="tv-player-drawer" id="playerDrawer" hidden>
+      <div class="tv-drawer-panel">
+        <div class="tv-drawer-head">
+          <h3 class="tv-drawer-title" id="drawerTitle">选集</h3>
+          <span class="tv-drawer-hint">方向键选择 · 确认键切换 · 返回键关闭</span>
+        </div>
+        <div class="tv-drawer-grid" id="drawerEpisodeGrid"></div>
+      </div>
+    </div>
+
+    <!-- Auto-Next Countdown Card -->
+    <div class="tv-next-card" id="playerNextCard" hidden>
+      <p class="tv-next-label" id="nextCardSub">5 秒后自动播放下一集</p>
+      <h3 class="tv-next-title" id="nextCardTitle">下一集</h3>
+      <div class="tv-next-actions">
+        <button type="button" class="tv-btn-primary tv-focusable" id="nextPlayNowBtn">立即播放</button>
+        <button type="button" class="tv-btn-secondary tv-focusable" id="nextCancelBtn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global TV Toast -->
+  <div class="tv-toast" id="tvToast" hidden></div>
+
+  <script src="/tv.js"></script>
+</body>
+</html>

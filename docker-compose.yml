@@ -1,0 +1,23 @@
+services:
+  home-video:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: home-video-theater
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000/tcp"
+      - "${DISCOVERY_PORT:-41234}:41234/udp"
+    environment:
+      - PORT=3000
+      - MEDIA_DIR=/media
+      - CONFIG_DIR=/app/config
+      - DATA_DIR=/app/data
+      - DIST_DIR=/app/dist
+      - DISCOVERY_PORT=41234
+      - HOST_LAN_IP=${HOST_LAN_IP:-}
+    volumes:
+      - "${HOST_MEDIA_DIR:-./sample-videos}:/media"
+      - "./data:/app/data"
+      - "./config-docker:/app/config"
+      - "./dist:/app/dist:ro"
